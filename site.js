@@ -41,10 +41,10 @@ const h=$('.hero'),story=$('.hala');
 if(story && story.querySelector('.atlas')){
  const articles=$$('.roles article'),now=$('.now');
  const steps=[
- ['2016','Local council leadership','Leading public services in Idlib','As the elected head of the Maaret al-Numan Local Council, I led 12 executive officers and worked with NGO partners to restore water supplies after the city’s water station was damaged.','120,000+','people regained access to water at home.'],
- ['2018','Research & outreach','Joining an international technology team','I moved to Gaziantep in January 2017 and monitored projects across more than 20 Syrian local councils. In January 2018, I joined Hala Systems as a Research & Outreach Officer, bringing feedback from local partners to our programme teams.','200+','social media data points I validated each month for machine learning research at Hala.'],
+ ['2016','Local council leadership','Leading public services in Idlib','As the elected head of the Maaret al-Numan Local Council, I led 12 executive officers and worked with NGO partners to restore water supplies after the city’s water station was damaged.','Water access','The repairs restored water at home for an estimated 120,000 people.'],
+ ['2018','Research & outreach','Joining an international technology team','I moved to Gaziantep in January 2017 and monitored projects across more than 20 Syrian local councils. In January 2018, I joined Hala Systems as a Research & Outreach Officer, bringing feedback from local partners to our programme teams.','Research','I validated social media data for machine learning research.'],
  ['2020','Move to Lisbon','Continuing my work from Portugal','I continued as a Research & Outreach Officer at Hala after moving to Lisbon. I worked with local partners on training and shared community feedback with our programme teams.','31 Aug 2020','I moved from Gaziantep to Lisbon.'],
- ['2021','Talent acquisition','Improving technical recruitment','In October 2021, I became a Talent Associate at Hala. I worked with hiring managers across four departments to clarify requirements and coordinate interviews. Together, we reduced the time to fill key technical roles by roughly 33%.','',''],
+ ['2021','Talent acquisition','Improving technical recruitment','In October 2021, I became a Talent Associate at Hala. I helped hiring managers clarify role requirements.','Recruitment','I coordinated interviews with hiring managers.'],
  ['Today','People Operations','Coordinating audits across teams','As a Talent Associate, I now focus on People Operations. I review employee records, identify gaps in documentation and coordinate audit requests. I also explain changes to internal procedures to remote colleagues.','Audit support','I helped our international team complete an audit successfully.']
  ];
  const all=document.createElement('details');all.className='halaall';all.innerHTML='<summary>Read both Hala Systems roles in full<i aria-hidden="true"></i></summary>';all.append($('.roles'),now);story.append(all);
@@ -69,7 +69,7 @@ if(story && story.querySelector('.atlas')){
  current=n;
  schedule();
  const k=Math.min(n,2); $$(".leg").forEach((el,i)=>el.classList.toggle("past",i<k)); $$(".pin").forEach((b,i)=>b.setAttribute("aria-pressed",String(k===i)));let [date,label,title,desc,num,caption]=steps[n];Array.from(rail.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
- panel.innerHTML='<div><small>'+(['Idlib','Gaziantep','Lisbon'][k]+' · '+date)+'</small><h3>'+title+'</h3><p>'+desc+'</p></div><aside>'+(num?'<div class="big">'+num+'</div><p>'+caption+'</p>':'<small>Time to fill technical roles</small>Before · about 45 days<div class="barline"></div>After · 30 days<div class="barline"></div>')+'</aside>';enter(panel.firstChild);enter(panel.lastChild,1)}
+ panel.innerHTML='<div><small>'+(['Idlib','Gaziantep','Lisbon'][k]+' · '+date)+'</small><h3>'+title+'</h3><p>'+desc+'</p></div><aside>'+'<div class="big">'+num+'</div><p>'+caption+'</p>'+'</aside>';enter(panel.firstChild);enter(panel.lastChild,1)}
  steps.forEach(([date,label],i)=>{let b=document.createElement('button');b.innerHTML='<small>'+['Syria','Turkey','Portugal','Portugal','Portugal'][i]+'</small><strong>'+date+'</strong><span>'+label+'</span>';b.onclick=()=>{paused=true;select(i)};rail.append(b)});
  play.onclick=()=>{paused=!paused;schedule()};
  document.addEventListener('visibilitychange',schedule);

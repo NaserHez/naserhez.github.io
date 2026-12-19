@@ -376,3 +376,11 @@ nav.show a{padding-left:6px}
 @media(max-width:360px){.actions a{font-size:14px;padding:0 7px}.actions{gap:6px}.filters button{font-size:13px}.menu:not([hidden])+nav.show{font-size:14px}.stats span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .intro .textmode{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px}
+
+.hero .availability,.foot .availability{font-size:16px;line-height:1.5;max-width:48ch;margin:12px 0 0}
+.hero .availability{color:#425b51}.foot .availability{color:#e3eade}
+.profileList ul{list-style:disc;padding:0 0 0 1.15em;margin:0}
+.profileList li{line-height:1.55;padding:.3em 0 .3em .25em}
+.profileList li::marker{color:var(--rust)}
+.profileList h3{margin:1em 0 .25em}
+.pressNote{text-decoration:underline;text-underline-offset:.2em;color:var(--rust)}
