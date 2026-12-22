@@ -116,3 +116,88 @@ if(jobFold){
   handleJobsHash();
   window.addEventListener('hashchange',handleJobsHash);
 }
+
+// Optional portfolio measurement. No Google request before opt-in.
+;(() => {
+  if (location.hostname !== 'naserhez.github.io') return;
+  const id = 'G-H7L30QZR93', key = 'portfolio-analytics-v1';
+  const lifetime = 15552000;
+  let active = false;
+  function preference() {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value && value.until > Date.now() ? value.choice : null;
+    } catch { return null; }
+  }
+  function start() {
+    if (active) return;
+    active = true;
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('js',new Date());
+    let source = '';
+    try { source = new URL(document.referrer).origin + '/'; } catch {}
+    tag('config',id,{
+      page_location:location.origin + location.pathname, page_referrer:source,
+      cookie_domain:location.hostname, cookie_expires:lifetime, cookie_update:false,
+      allow_google_signals:false, allow_ad_personalization_signals:false
+    });
+    const lib = document.createElement('script');
+    lib.async = true;
+    lib.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(lib);
+    const record = name => { if (active) tag('event',name); };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (a.protocol === 'mailto:') record('email_click');
+      else if (a.hostname === 'www.linkedin.com') record('linkedin_click');
+      else if (a.origin === location.origin) {
+        if (a.pathname === '/Naser_Hezaber_Project_Management_CV.pdf') record('resume_project_click');
+        if (a.pathname === '/Naser_Hezaber_Organisational_Development_CV.pdf') record('resume_operations_click');
+      }
+    },true);
+    const stories = ['water','emergency','council','monitoring','bakery','audit','recruitment'];
+    document.querySelectorAll('#work details').forEach((story,i) => {
+      story.addEventListener('toggle', () => {
+        if (story.open && stories[i]) record('project_' + stories[i]);
+      });
+    });
+  }
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.style.cssText = 'background:transparent;color:inherit;font:inherit;cursor:pointer;border:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px';
+  settings.textContent = 'Cookie settings';
+  document.querySelector('footer .foot a')?.parentElement.append(settings);
+  const panel = document.createElement('aside');
+  panel.setAttribute('aria-label','Optional analytics cookies');
+  panel.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:5000;box-sizing:border-box;width:min(410px,calc(100% - 24px));max-height:65vh;overflow:auto;background:#fbf8ef;color:#103e34;padding:16px 18px;font:16px/1.45 Lato,system-ui,sans-serif;border:1px solid #aebfb2;border-radius:12px;box-shadow:0 6px 26px #103e3430;text-align:left';
+  panel.innerHTML = '<strong>Optional analytics cookies</strong><div style="font-size:15px;margin:5px 0">May I use Google Analytics to count visits, project views and clicks on Resume and contact links?</div><details style="border:0;font:inherit"><summary style="display:block;cursor:pointer;padding:4px 0;text-decoration:underline;font:inherit">Privacy details</summary>With your permission, Google processes a cookie identifier, pages visited, referral site, device information, approximate location and interactions for Naser Hezaber. No advertising features are enabled. Your choice is saved for up to 180 days on this browser. You can change it at any time using Cookie settings in the footer. <a style="text-decoration:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a style="text-decoration:underline" href="mailto:eng.hezaber@gmail.com">Contact Naser</a></details><div style="display:flex;gap:10px;margin-top:10px"><button type="button">Decline</button><button type="button">Accept</button></div>';
+  const buttons = panel.querySelectorAll('button');
+  buttons.forEach((b,i) => {
+    b.style.cssText = 'flex:1;background:#103e34;color:white;font:inherit;min-height:44px;padding:8px;cursor:pointer;border:0;border-radius:6px';
+    b.onclick = () => {
+      const choice = i ? 'yes' : 'no';
+      try { localStorage.setItem(key,JSON.stringify({choice,until:Date.now()+lifetime*1000})); } catch {}
+      panel.remove();
+      if (i) start();
+      else if (active) {
+        active = false;
+        window['ga-disable-'+id] = true;
+        for (const name of ['_ga','_ga_'+id.slice(2)]) {
+          document.cookie = name+'=; Max-Age=0; Path=/; Secure';
+          document.cookie = name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; Secure';
+        }
+        location.reload();
+      }
+    };
+  });
+  const show = () => { panel.querySelector('details').open = false; document.body.append(panel); };
+  settings.onclick = () => { show(); buttons[0].focus({preventScroll:true}); };
+  window.addEventListener('storage',e=>{ if(e.key===key && active && preference()!=='yes') location.reload(); });
+  window.addEventListener('pageshow',e=>{ if(e.persisted && (active !== (preference()==='yes') || panel.isConnected)) location.reload(); });
+  const choice = preference();
+  if (choice === 'yes') start();
+  else if (choice !== 'no') show();
+})();
